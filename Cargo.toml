@@ -1,0 +1,10 @@
+[package]
+name = "flow-hotspot-report"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency Rust CLI that turns git history and docs/assumptions/ into a Swiss-editorial Kanban hotspot & flow report."
+license = "MIT"
+
+[[bin]]
+name = "flow-hotspot-report"
+path = "src/main.rs"
