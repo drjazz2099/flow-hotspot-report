@@ -144,7 +144,13 @@ fn build_report(repo: &Path, since_days: usize, top: usize) -> Result<Report, St
     let output = Command::new("git")
         .arg("-C")
         .arg(repo)
-        .args(["log", &since_arg, "--no-merges", "--numstat", "--format=COMMIT|%ct|%an"])
+        .args([
+            "log",
+            &since_arg,
+            "--no-merges",
+            "--numstat",
+            "--format=COMMIT|%ct|%an",
+        ])
         .output()
         .map_err(|e| format!("failed to run git: {e}"))?;
 
@@ -255,12 +261,7 @@ fn render_json(r: &Report) -> String {
 }
 
 fn render_html(r: &Report) -> String {
-    let max_score = r
-        .hotspots
-        .first()
-        .map(|h| h.score)
-        .unwrap_or(1.0)
-        .max(1.0);
+    let max_score = r.hotspots.first().map(|h| h.score).unwrap_or(1.0).max(1.0);
 
     let mut rows_html = String::new();
     if r.hotspots.is_empty() {
